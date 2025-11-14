@@ -1,0 +1,147 @@
+{
+  "id": "llamaindex_unified_context",
+  "name": "LlamaIndex Unified Context",
+  "description": "Query documents from Google Drive, Sheets, and local files using LlamaIndex",
+  "version": "1.0.0",
+  "author": "LlamaIndex Enterprise",
+  "toolkit": {
+    "base_url": "http://llamaindex-server:8000",
+    "endpoints": {
+      "query": {
+        "path": "/query",
+        "method": "POST",
+        "description": "Query the document index",
+        "parameters": {
+          "query": {
+            "type": "string",
+            "required": true,
+            "description": "The question to ask"
+          },
+          "top_k": {
+            "type": "integer",
+            "required": false,
+            "default": 5,
+            "description": "Number of relevant documents to retrieve"
+          }
+        },
+        "response": {
+          "answer": "string",
+          "sources": "array",
+          "metadata": "object"
+        }
+      },
+      "drive_files": {
+        "path": "/drive-files",
+        "method": "GET",
+        "description": "List files from Google Drive"
+      },
+      "sheet": {
+        "path": "/sheet/{spreadsheet_id}",
+        "method": "GET",
+        "description": "Get data from a Google Sheet",
+        "parameters": {
+          "spreadsheet_id": {
+            "type": "string",
+            "required": true,
+            "description": "Google Sheets spreadsheet ID"
+          }
+        }
+      },
+      "reindex": {
+        "path": "/reindex",
+        "method": "POST",
+        "description": "Rebuild the document index from all sources"
+      },
+      "status": {
+        "path": "/status",
+        "method": "GET",
+        "description": "Get server status"
+      }
+    }
+  },
+  "functions": [
+    {
+      "name": "query_documents",
+      "description": "Ask questions about documents from Google Drive, Sheets, and local files",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "description": "Your question about the documents"
+          },
+          "top_k": {
+            "type": "integer",
+            "description": "Number of relevant documents to use (default: 5)",
+            "default": 5
+          }
+        },
+        "required": ["question"]
+      }
+    },
+    {
+      "name": "list_drive_files",
+      "description": "Get a list of all files in the configured Google Drive folder",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_sheet_data",
+      "description": "Retrieve data from a specific Google Sheet",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "spreadsheet_id": {
+            "type": "string",
+            "description": "The Google Sheets spreadsheet ID"
+          }
+        },
+        "required": ["spreadsheet_id"]
+      }
+    },
+    {
+      "name": "refresh_index",
+      "description": "Reindex all documents from Drive, Sheets, and local storage",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ],
+  "configuration": {
+    "required_env_vars": [
+      "LLAMAINDEX_SERVER_URL"
+    ],
+    "optional_env_vars": [
+      "FOLDER_ID",
+      "SPREADSHEET_IDS"
+    ]
+  },
+  "usage_examples": [
+    {
+      "description": "Query documents",
+      "input": "What is the total revenue from the Q4 report?",
+      "function": "query_documents",
+      "parameters": {
+        "question": "What is the total revenue from the Q4 report?",
+        "top_k": 3
+      }
+    },
+    {
+      "description": "List available files",
+      "input": "Show me all files in Drive",
+      "function": "list_drive_files",
+      "parameters": {}
+    },
+    {
+      "description": "Get specific sheet data",
+      "input": "Get data from spreadsheet 1a2b3c4d5e6f",
+      "function": "get_sheet_data",
+      "parameters": {
+        "spreadsheet_id": "1a2b3c4d5e6f"
+      }
+    }
+  ]
+}

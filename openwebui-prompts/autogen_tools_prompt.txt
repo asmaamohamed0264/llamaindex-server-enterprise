@@ -1,0 +1,56 @@
+=== Auto-Generate OpenWebUI Tools Prompt ===
+
+You can auto-generate tools in OpenWebUI using this prompt template:
+
+TEMPLATE:
+"Create a tool for OpenWebUI that:
+1. Connects to http://llamaindex-server:8000
+2. Has a function query_documents(question: str, top_k: int = 5)
+3. Returns JSON with {answer, sources, metadata}
+4. Handles errors gracefully
+5. Includes proper documentation"
+
+FULL SPECIFICATION FOR AI GENERATION:
+```
+Create an OpenWebUI tool with these specifications:
+
+Tool Name: LlamaIndex Document Query
+Base URL: http://llamaindex-server:8000
+Authentication: None (internal network)
+
+Functions:
+1. query_documents
+   - Parameters: question (string, required), top_k (integer, optional, default 5)
+   - Endpoint: POST /query
+   - Returns: {answer: string, sources: array, metadata: object}
+
+2. list_files
+   - Parameters: none
+   - Endpoint: GET /drive-files
+   - Returns: {success: boolean, count: number, files: array}
+
+3. get_sheet
+   - Parameters: spreadsheet_id (string, required)
+   - Endpoint: GET /sheet/{spreadsheet_id}
+   - Returns: {success: boolean, content: string}
+
+4. reindex
+   - Parameters: none
+   - Endpoint: POST /reindex
+   - Returns: {success: boolean, documents_indexed: number}
+
+Error Handling:
+- Timeout: 30s for queries, 300s for reindex
+- Retry: 3 times with exponential backoff
+- Fallback: Return error message to user
+
+Documentation:
+Include usage examples and integration guide
+```
+
+USAGE IN OPENWEBUI:
+1. Go to Tools → Import Tool
+2. Paste the unified_context_tool.json
+3. Or use this prompt to generate dynamically
+4. Configure environment variables
+5. Test with "list_files" function first

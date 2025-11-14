@@ -1,0 +1,62 @@
+=== LlamaIndex Unified Context Integration ===
+
+This prompt helps you integrate LlamaIndex Server with OpenWebUI.
+
+AVAILABLE FUNCTIONS:
+1. query_documents(question, top_k=5)
+   - Ask questions about indexed documents
+   - Returns: answer, sources, and metadata
+
+2. list_drive_files()
+   - Lists all files from Google Drive folder
+   - Returns: file names, types, and IDs
+
+3. get_sheet_data(spreadsheet_id)
+   - Retrieves data from specific Google Sheet
+   - Returns: formatted sheet content
+
+4. refresh_index()
+   - Rebuilds index from all sources
+   - Use after adding new documents
+
+USAGE EXAMPLES:
+
+Example 1: Query Documents
+User: "What's in the Q4 financial report?"
+Assistant: [Uses query_documents("What's in the Q4 financial report?", top_k=3)]
+         Returns answer with sources cited
+
+Example 2: List Files
+User: "Show me what files are available"
+Assistant: [Uses list_drive_files()]
+         Returns list of all indexed files
+
+Example 3: Access Specific Sheet
+User: "Get data from sheet 1abc2def3ghi"
+Assistant: [Uses get_sheet_data("1abc2def3ghi")]
+         Returns formatted sheet data
+
+Example 4: Combine Sources
+User: "Compare revenue from Drive reports and sheets"
+Assistant: [Uses query_documents("revenue comparison", top_k=10)]
+         Analyzes data from multiple sources
+
+BEST PRACTICES:
+- Always cite sources in your answers
+- Use top_k=3-5 for focused queries
+- Use top_k=10-15 for broad research
+- Refresh index after adding new documents
+- Combine Drive + Sheets + API docs for comprehensive answers
+
+INTEGRATION STEPS:
+1. Import unified_context_tool.json in OpenWebUI
+2. Configure LLAMAINDEX_SERVER_URL environment variable
+3. Test connection with list_drive_files()
+4. Start querying your documents!
+
+SERVER ENDPOINTS:
+- Query: POST http://llamaindex-server:8000/query
+- Drive Files: GET http://llamaindex-server:8000/drive-files
+- Sheet: GET http://llamaindex-server:8000/sheet/{id}
+- Reindex: POST http://llamaindex-server:8000/reindex
+- Status: GET http://llamaindex-server:8000/status

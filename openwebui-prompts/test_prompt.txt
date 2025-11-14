@@ -1,0 +1,39 @@
+=== Test Prompts for LlamaIndex Integration ===
+
+Use these prompts to test your LlamaIndex OpenWebUI integration:
+
+TEST 1: Basic Query
+"Can you query the documents and tell me about [YOUR_TOPIC]?"
+
+TEST 2: List Files
+"Show me all the files available in the index"
+
+TEST 3: Source Citation
+"Query the documents about [TOPIC] and cite your sources"
+
+TEST 4: Multi-Source Query
+"Search across all documents (Drive + Sheets + local) for information about [TOPIC]"
+
+TEST 5: Specific Sheet
+"Get the data from Google Sheet with ID [SHEET_ID]"
+
+TEST 6: Refresh Index
+"Please refresh the document index to include new files"
+
+TEST 7: Status Check
+"What's the status of the LlamaIndex server?"
+
+TEST 8: Complex Query
+"Compare data from Q1 and Q2 reports, using information from both Drive files and spreadsheets"
+
+EXPECTED RESULTS:
+✅ Answers should include relevant information
+✅ Sources should be cited with file names
+✅ Multiple documents should be considered
+✅ Errors should be handled gracefully
+
+TROUBLESHOOTING:
+- If no answer: Check if index is built (refresh_index)
+- If wrong sources: Adjust top_k parameter
+- If server error: Check connection to llamaindex-server:8000
+- If empty results: Verify documents are in Drive/Sheets/local
